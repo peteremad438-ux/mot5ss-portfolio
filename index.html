@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css">
+    <title>
+      ألحان المتخصص بكنيسة العذراء مريم والشهيد أبي سيفين - المستوى الخامس
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-ornament"></div>
+      <div class="cross-bg">✝</div>
+      <div class="header-inner">
+        <div class="church-emblem">✝</div>
+        <div class="header-text">
+          <h1>ألحان المتخصص بكنيسة العذراء مريم والشهيد أبي سيفين</h1>
+          <p style="display: flex; justify-content: center">
+            "أُبَارِكُ الرَّبَّ فِي كُلِّ وَقْتٍ، وَفِي كُلَّ حِيِنٍ
+            تَسْبِحَتَهُ فِي فَمِي"
+          </p>
+        </div>
+        <div class="level-badge">
+          <div class="lbl">المستوى</div>
+          <div class="num">الخامس</div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="main-nav">
+      <div class="nav-tabs">
+        <div class="nav-tab active" onclick="showSection('listen', this)">
+          <span class="nav-icon">🎵</span>الاستماع إلى الألحان
+        </div>
+        <div class="nav-tab" onclick="showSection('hazzat', this)">
+          <span class="nav-icon">📜</span>طقس الالحان
+        </div>
+        <div class="nav-tab" onclick="showSection('quiz', this)">
+          <span class="nav-icon">📋</span>أسئلة واختبارات
+        </div>
+        <div class="nav-tab" onclick="showSection('files', this)">
+          <span class="nav-icon">📁</span>ملف الالحان
+        </div>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <!-- SECTION: LISTEN -->
+      <div id="section-listen" class="section-panel active">
+        <div class="section-title">الاستماع إلى الألحان</div>
+        <div class="filter-bar" id="filter-bar"></div>
+        <div class="hymns-grid" id="hymns-grid"></div>
+      </div>
+
+      <!-- SECTION: HAZZAT -->
+      <div id="section-hazzat" class="section-panel">
+        <div class="section-title">طقس الالحان</div>
+        <div class="hazzat-intro">
+          <p>
+            التسبيح هو عمل الملائكة الماثلين امام عرش النعمة يسبحون الله بغير
+            فتور ولا تعب، لان كل لذاتهم وشبعهم وراحتهم في تسبيح خالقهم.
+          </p>
+        </div>
+        <div class="hazzat-grid" id="hazzat-grid"></div>
+      </div>
+
+      <!-- SECTION: QUIZ -->
+      <div id="section-quiz" class="section-panel">
+        <div class="section-title">أسئلة طقسية واختبارات</div>
+        <div class="quiz-cats" id="quiz-cats"></div>
+        <div class="quiz-box" id="quiz-box">
+          <div class="quiz-progress">
+            <div class="qp-bar">
+              <div class="qp-fill" id="qp-fill" style="width: 0%"></div>
+            </div>
+            <div class="qp-text" id="qp-text">1 / 5</div>
+          </div>
+          <div id="quiz-area"></div>
+          <div class="result-box" id="result-box">
+            <div class="result-icon" id="result-icon">🏆</div>
+            <div class="result-score" id="result-score">0 / 0</div>
+            <div class="result-msg" id="result-msg"></div>
+            <button class="restart-btn" onclick="restartQuiz()">
+              🔄 إعادة الاختبار
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION: FILES -->
+      <div id="section-files" class="section-panel">
+        <div class="section-title">ملف الالحان pdf</div>
+        <div class="file-actions">
+          <a
+            target="_blank"
+            href="https://drive.google.com/file/d/15wH_H3HsUBWDd9LWHPgLAUdHVWhAQwwz/view?usp=drivesdk"
+            style="text-decoration: none; display: block"
+          >
+            <button type="button" style="width: 100%">قبطي معرب</button>
+            <br />
+            <br />
+          </a>
+          <button type="button">قبطي فقط⏳</button>
+          <a>
+               <a target="_blank" href="https://drive.google.com/drive/folders/1DUGgoLIOGyD2bp9Hvr68_UAH1OrYb9bT">
+               <button style="width: 100%;" type="button">لتحميل الالحان علي الهاتف   </button>
+          </a>
+        </div>
+        <h5
+          style="
+            position: relative;
+            text-align: center;
+            top: 80px;
+          "
+        >
+          اذكرونا في صلواتكم❤️🙏
+        </h5>
+      </div>
+    </main>
+
+    <!-- HIDDEN AUDIO ENGINE -->
+    <audio id="audio-engine" preload="none"></audio>
+
+    <!-- PLAYER BAR -->
+    <div class="player-bar" id="player-bar">
+      <div
+        class="church-emblem"
+        style="width: 46px; height: 46px; font-size: 19px"
+      >
+        🎵
+      </div>
+      <div class="player-info">
+        <div class="player-title" id="pb-title">—</div>
+        <div class="player-sub">كنيسة العذراء مريم والشهيد أبي سيفين</div>
+      </div>
+      <div class="player-progress-wrap" id="player-progress-wrap" onclick="seekFromBar(event)">
+        <div class="player-progress-fill" id="player-progress-fill"></div>
+      </div>
+      <div class="player-controls">
+        <button
+          class="pc-btn"
+          onclick="advanceAudio(-10)"
+          title="رجوع 10 ثواني"
+        >
+          ↺10
+        </button>
+        <button class="pc-btn" onclick="prevHymn()" title="الأغنية السابقة">⏮</button>
+        <button class="pc-btn main-play" id="pb-play" onclick="togglePlay()">
+          ▶
+        </button>
+        <button class="pc-btn" onclick="nextHymn()" title="الأغنية التالية">⏭</button>
+        <button
+          class="pc-btn"
+          onclick="advanceAudio(10)"
+          title="تقديم 10 ثواني"
+        >
+          ↻10
+        </button>
+      </div>
+    </div>
+
+    <!-- BACK TO TOP BUTTON -->
+    <button
+      class="back-to-top"
+      id="backToTop"
+      onclick="scrollToTop()"
+      title="العودة لأعلى الصفحة"
+    >
+      ↑
+    </button>
+    <script src="main.js"></script>
+  </body>
+</html>
